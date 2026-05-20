@@ -1,0 +1,149 @@
+/* ═══════════════════════════════════════════════
+   NAVBAR / HEADER
+   ═══════════════════════════════════════════════ */
+
+.navbar {
+  position: fixed;             /* rămâne sus la scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-height);
+  /* La top al paginii: transparent — lasă hero-ul să respire */
+  background: rgba(10, 15, 30, 0.3);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background var(--transition-base),
+    backdrop-filter var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/* Starea după scroll — fundal opac + blur glassmorphism */
+.navbar--scrolled {
+  background: rgba(10, 15, 30, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.navbar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Logo */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.navbar__logo:hover {
+  opacity: 0.85;
+}
+
+.navbar__logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-glow);
+  flex-shrink: 0;
+}
+
+/* Slot central pentru search-ul din navbar */
+.navbar__search-slot {
+  flex: 1;
+  max-width: 400px;
+  /* Ascuns implicit — opacitate 0, translatat ușor în sus */
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none; /* nu poate fi clickat când e invizibil */
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base);
+}
+
+/* Vizibil — apare cu fade + slide-down la scroll */
+.navbar__search-slot--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Link-uri de navigare */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.navbar__link:hover {
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+/* Clasa activă — adăugată dinamic când ruta se potrivește */
+.navbar__link--active {
+  color: var(--color-accent);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.navbar__link--active:hover {
+  color: var(--color-accent);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* ── Clerk Sign In button ── */
+.navbar__clerk-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.35);
+  white-space: nowrap;
+}
+
+.navbar__clerk-signin:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.5);
+}

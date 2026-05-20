@@ -1,0 +1,323 @@
+/* ═══════════════════════════════════════════════
+   HOME PAGE — DESIGN UNIFICAT
+   Hero + Galerie sunt un singur flux vizual continuu,
+   fara separator sau padding excesiv intre ele.
+   ═══════════════════════════════════════════════ */
+
+/* ── Animatii de intrare ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; }
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Clasa utilitara pentru animate-fade-up */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Wrapper principal ── */
+.home-page {
+  padding-top: 0;
+}
+
+/* ── Container unificat hero + galerie ── */
+.home-page__unified {
+  /* Fundalul subtil cu gradient + puncte decorative */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 65%),
+    linear-gradient(180deg, var(--color-hero-from) 0%, var(--color-hero-to) 60%, var(--color-bg) 100%);
+  position: relative;
+  overflow: hidden;
+  padding-top: 0;
+}
+
+/* Puncte decorative de fundal */
+.home-page__unified::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Hero content ── */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 130px 24px 56px;  /* sus: sub navbar; jos: spatiu pana la galerie */
+  text-align: center;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.hero__title-accent {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.hero__search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* ── Chips de sugestii rapide ── */
+.hero__suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.hero__suggestions-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-right: 4px;
+}
+
+.hero__chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.hero__chip:hover {
+  background: rgba(59,130,246,0.15);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════
+   GALERIE ORASE POPULARE
+   (vizual continua din hero, fara separator)
+   ═══════════════════════════════════════════════ */
+
+.home-gallery {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px 100px;   /* fara padding-top — vine direct sub hero */
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.home-gallery__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.home-gallery__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.home-gallery__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grid masonry-like */
+.home-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Card individual */
+.home-gallery__card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 0;
+  aspect-ratio: 4/3;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.home-gallery__card:hover {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.35),
+    0 0 0 2px var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Card mare: primul si al 5-lea */
+.home-gallery__card:nth-child(1),
+.home-gallery__card:nth-child(5) {
+  grid-column: span 2;
+  aspect-ratio: 16/9;
+}
+
+.home-gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-gallery__card:hover .home-gallery__img {
+  transform: scale(1.1);
+}
+
+/* Overlay cu gradient si numele orasului */
+.home-gallery__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.78) 0%,
+    rgba(0,0,0,0.15) 40%,
+    transparent 70%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.home-gallery__card:hover .home-gallery__overlay {
+  opacity: 1;
+}
+
+.home-gallery__city-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateY(4px);
+  transition: transform 0.3s ease;
+}
+
+.home-gallery__card:hover .home-gallery__city-info {
+  transform: translateY(0);
+}
+
+.home-gallery__pin-icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.home-gallery__city-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+/* ── Skeleton loading ── */
+.home-gallery__grid--skeleton {
+  pointer-events: none;
+}
+
+.home-gallery__card--skeleton {
+  background: var(--color-surface-2);
+  animation: skeletonPulse 1.6s ease-in-out infinite;
+}
+
+.home-gallery__skeleton-img {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-2) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .home-gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .home-gallery__card:nth-child(1),
+  .home-gallery__card:nth-child(5) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__content {
+    padding: 110px 16px 40px;
+  }
+  .home-gallery {
+    padding: 0 12px 64px;
+  }
+  .home-gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .home-gallery__card:nth-child(1),
+  .home-gallery__card:nth-child(5) {
+    grid-column: span 2;
+  }
+}

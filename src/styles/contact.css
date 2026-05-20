@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════
+   CONTACT PAGE
+   ═══════════════════════════════════════════════ */
+
+/* ── Pagina principală ── */
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px 80px;
+  background: var(--color-bg);
+}
+
+/* ── Header secțiune ── */
+.contact-content {
+  width: 100%;
+  max-width: 860px;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* Banner "How can we help?" — similar cu bara gri din referință */
+.contact-banner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 32px;
+  margin-bottom: 8px;
+}
+
+.contact-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.contact-content > p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ── Grid de carduri — 3 coloane ca în referință ── */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 860px;
+}
+
+/* ── Card individual ── */
+.contact-card {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 28px 24px !important;
+  color: var(--color-text) !important;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+  cursor: default;
+}
+
+.contact-card:hover {
+  border-color: var(--color-accent) !important;
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--color-accent-glow);
+  transform: translateY(-3px);
+}
+
+
+.contact-card-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 130, 246, 0.12);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* ── Titlul cardului ── */
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text) !important;
+  margin-bottom: 8px !important;
+}
+
+/* ── Textul cardului ── */
+.card-text {
+  font-size: 0.875rem;
+  color: var(--color-text-muted) !important;
+  line-height: 1.6;
+  margin-bottom: 0 !important;
+}
+
+.card-text p {
+  margin: 0;
+}
+
+/* ── Link-uri în carduri (telefon, email) ── */
+.contact-card a {
+  color: var(--color-accent);
+  font-weight: 500;
+  transition: color var(--transition-fast), text-decoration var(--transition-fast);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-card a:hover {
+  color: #93c5fd;
+}
+
+/* ── Buton opțional (Write email / Live chat) ── */
+.contact-card .contact-card-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.contact-card .contact-card-btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* ── Responsive: 2 coloane pe tabletă ── */
+@media (max-width: 768px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Responsive: 1 coloană pe mobil ── */
+@media (max-width: 480px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-page {
+    padding: 40px 16px 60px;
+  }
+}

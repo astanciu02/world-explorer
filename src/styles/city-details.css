@@ -1,0 +1,417 @@
+/* ═══════════════════════════════════════════════
+   CITY DETAILS PAGE
+   ═══════════════════════════════════════════════ */
+
+.city-details-page {
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.city-details__header {
+  padding: 48px 24px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.city-details__header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.city-details__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.city-details__fav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: var(--radius-pill) !important;
+  padding: 10px 20px !important;
+  transition: all var(--transition-base) !important;
+}
+
+/* ── Galerie imagini ── */
+.city-details__images-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.city-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 240px 240px;
+  gap: 12px;
+}
+
+/* Prima imagine — featured (2 coloane x 2 randuri) */
+.city-gallery__item--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.city-gallery__item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.city-gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.city-gallery__item:hover .city-gallery__img {
+  transform: scale(1.05);
+}
+
+/* Credit fotograf */
+.city-gallery__credit {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0,0,0,0.6);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.7);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.city-gallery__item:hover .city-gallery__credit {
+  opacity: 1;
+}
+
+.city-gallery__credit-link {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+}
+
+.city-gallery__credit-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Skeleton loading galerie */
+.city-gallery__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  height: 496px;
+}
+
+.city-gallery__skeleton-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+
+.city-gallery__skeleton-card:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.city-gallery__skeleton-shine {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-2) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: citySkeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes citySkeletonShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   GEMINI AI SECTION
+   ═══════════════════════════════════════════════ */
+
+.gemini-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.gemini-section--loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.gemini-section--error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  color: var(--color-danger);
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius-md);
+}
+
+/* Loading */
+.gemini-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-text-muted);
+}
+
+.gemini-loading__icon {
+  color: var(--color-accent);
+  animation: spinAI 1.2s linear infinite;
+}
+
+@keyframes spinAI {
+  to { transform: rotate(360deg); }
+}
+
+.gemini-loading__text {
+  font-size: 1rem;
+}
+
+/* Header sectiune */
+.gemini-section__header {
+  margin-bottom: 36px;
+}
+
+.gemini-section__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gemini-section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.gemini-section__subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ── Cards grid ── */
+.gemini-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.gemini-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.gemini-card:hover {
+  border-color: rgba(59,130,246,0.3);
+  box-shadow: var(--shadow-md);
+}
+
+/* Accenturi culori per card */
+.gemini-card--attractions { border-left: 3px solid var(--color-accent); }
+.gemini-card--budget      { border-left: 3px solid var(--color-success); }
+.gemini-card--food        { border-left: 3px solid var(--color-warning); }
+.gemini-card--tips        { border-left: 3px solid var(--color-accent-2); }
+.gemini-card--season      { border-left: 3px solid #f97316; }
+
+/* Card span: sfaturi si sezon pe 2 coloane */
+.gemini-card--tips,
+.gemini-card--season {
+  grid-column: span 1;
+}
+
+/* Header card */
+.gemini-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gemini-card__icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.gemini-card--budget .gemini-card__icon   { color: var(--color-success); }
+.gemini-card--food .gemini-card__icon     { color: var(--color-warning); }
+.gemini-card--tips .gemini-card__icon     { color: var(--color-accent-2); }
+.gemini-card--season .gemini-card__icon   { color: #f97316; }
+
+.gemini-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Lista atractii / mancare */
+.gemini-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gemini-card__list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.gemini-card__list-bullet {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.gemini-card--food .gemini-card__list-bullet {
+  font-size: 1rem;
+}
+
+/* Text simplu (sfaturi, sezon) */
+.gemini-card__text {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* Buget items */
+.gemini-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gemini-budget__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: var(--radius-sm);
+}
+
+.gemini-budget__label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.gemini-budget__value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+/* ═══════════════════════════════════════════════
+   WEATHER SECTION (in CityDetails)
+   ═══════════════════════════════════════════════ */
+
+.city-details__weather-section {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
+  border-top: 1px solid var(--color-border);
+  padding: 0 0 80px;
+}
+
+.city-details__weather-header {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 24px 16px;
+}
+
+.city-details__weather-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── Responsive CityDetails ── */
+@media (max-width: 768px) {
+  .city-gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 180px 180px 180px;
+  }
+  .city-gallery__item--featured {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .gemini-cards {
+    grid-template-columns: 1fr;
+  }
+  .city-details__header {
+    padding: 32px 16px 20px;
+  }
+  .city-details__images-section,
+  .gemini-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .city-gallery__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .city-gallery__item--featured {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 220px;
+  }
+  .city-gallery__item {
+    height: 180px;
+  }
+}
