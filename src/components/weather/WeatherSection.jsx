@@ -9,10 +9,27 @@ import { WeatherForecast } from "./WeatherForecast";
  *  - gestioneaza starea de loading si eroare
  *  - randeaza CurrentWeatherCard + WeatherForecast
  */
-export function WeatherSection({ city }) {
-  const { currentWeather, daysMap, loading, error } = useWeather(city);
+export function WeatherSection({
+  city,
+  currentWeather: propCurrentWeather,
+  daysMap: propDaysMap,
+  loading: propLoading,
+  error: propError,
+}) {
+  const hasProps =
+    propCurrentWeather !== undefined ||
+    propDaysMap !== undefined ||
+    propLoading !== undefined ||
+    propError !== undefined;
 
-  if (loading) {
+  const localWeather = useWeather(hasProps ? null : city);
+
+  const activeCurrentWeather = hasProps ? propCurrentWeather : localWeather.currentWeather;
+  const activeDaysMap = hasProps ? propDaysMap : localWeather.daysMap;
+  const activeLoading = hasProps ? propLoading : localWeather.loading;
+  const activeError = hasProps ? propError : localWeather.error;
+
+  if (activeLoading) {
     return (
       <div className="weather-section weather-section--loading">
         <div className="weather-section__spinner" />
@@ -21,21 +38,22 @@ export function WeatherSection({ city }) {
     );
   }
 
-  if (error) {
+  if (activeError) {
+    if (activeError === "CityNotFound") return null;
     return (
       <div className="weather-section weather-section--error">
-        <p>⚠️ {error}</p>
+        <p>⚠️ {activeError}</p>
       </div>
     );
   }
 
-  if (!currentWeather) return null;
+  if (!activeCurrentWeather) return null;
 
   return (
     <div className="weather-section">
-      <CurrentWeatherCard data={currentWeather} />
-      {Object.keys(daysMap).length > 0 && (
-        <WeatherForecast daysMap={daysMap} />
+      <CurrentWeatherCard data={activeCurrentWeather} />
+      {Object.keys(activeDaysMap).length > 0 && (
+        <WeatherForecast daysMap={activeDaysMap} />
       )}
     </div>
   );

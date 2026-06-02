@@ -29,11 +29,21 @@ export function useWeather(city) {
 
     Promise.all([
       fetch(currentUrl).then((res) => {
-        if (!res.ok) throw new Error(`Orasul "${city}" nu a fost gasit.`);
+        if (!res.ok) {
+          if (res.status === 404) {
+            throw new Error("CityNotFound");
+          }
+          throw new Error(`Orasul "${city}" nu a fost gasit.`);
+        }
         return res.json();
       }),
       fetch(forecastUrl).then((res) => {
-        if (!res.ok) throw new Error(`Prognoza pentru "${city}" nu a fost gasita.`);
+        if (!res.ok) {
+          if (res.status === 404) {
+            throw new Error("CityNotFound");
+          }
+          throw new Error(`Prognoza pentru "${city}" nu a fost gasita.`);
+        }
         return res.json();
       }),
     ])

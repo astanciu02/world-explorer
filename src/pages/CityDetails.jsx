@@ -7,12 +7,15 @@ import { CityImageGallery } from "../components/images/CityImageGallery";
 import { GeminiTravelInfo } from "../components/ai/GeminiTravelInfo";
 import { FavoritesContext } from "../store/Favorites/context";
 import { addToFavorites, removeFromFavorites } from "../store/Favorites/actions";
+import { useWeather } from "../hooks/useWeather";
+import { Page404 } from "./Page404";
 import "../styles/city-details.css";
 
 export function CityDetails() {
   const { city } = useParams();
 
   const { favoritesState, favoritesDispatch } = useContext(FavoritesContext);
+  const { currentWeather, daysMap, loading, error } = useWeather(city);
 
   const isFavorite = favoritesState?.cities?.includes(city);
 
@@ -22,6 +25,23 @@ export function CityDetails() {
     } else {
       favoritesDispatch(addToFavorites(city));
     }
+  }
+
+  if (loading) {
+    return (
+      <main className="city-details-page" style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", minHeight: "60vh", color: "#fff" }}>
+        <div className="spinner-border text-light" role="status" style={{ width: "3rem", height: "3rem" }}>
+          <span className="visually-hidden">Se încarcă...</span>
+        </div>
+        <p style={{ marginTop: "16px", fontSize: "1.2rem" }}>
+          Se verifică destinația <strong>{city}</strong>...
+        </p>
+      </main>
+    );
+  }
+
+  if (error === "CityNotFound") {
+    return <Page404 />;
   }
 
   return (
@@ -62,7 +82,13 @@ export function CityDetails() {
         <div className="city-details__weather-header">
           <h2 className="city-details__weather-title">🌤 Vremea în {city}</h2>
         </div>
-        <WeatherSection city={city} />
+        <WeatherSection
+          city={city}
+          currentWeather={currentWeather}
+          daysMap={daysMap}
+          loading={loading}
+          error={error}
+        />
       </section>
 
     </main>
