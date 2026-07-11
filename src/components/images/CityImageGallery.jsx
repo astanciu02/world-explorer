@@ -2,11 +2,7 @@ import React from "react";
 import { useCityImages } from "../../hooks/useCityImages";
 import { Camera } from "lucide-react";
 
-/**
- * Galerie de imagini pentru un oras specific (folosita in CityDetails).
- * @param {string} city - numele orasului
- * @param {number} count - numarul de imagini (default 6)
- */
+
 export function CityImageGallery({ city, count = 6 }) {
   const { images, loading, error } = useCityImages(city, count);
 

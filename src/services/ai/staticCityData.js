@@ -107,12 +107,7 @@ const STATIC_CITY_DATA = {
   },
 };
 
-/**
- * Returneaza date statice pentru un oras, daca exista.
- * Cauta dupa numele orasului (case-insensitive, normalizat).
- * @param {string} city
- * @returns {object|null}
- */
+
 export function getStaticCityData(city) {
   if (!city) return null;
   const normalized = city.toLowerCase().trim().replace(/\s+/g, "_");

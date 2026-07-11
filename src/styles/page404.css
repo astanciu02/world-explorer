@@ -1,6 +1,4 @@
-/* ═══════════════════════════════════════════════
-   PAGE 404
-   ═══════════════════════════════════════════════ */
+
 
 .page404 {
   min-height: 100vh;
@@ -22,7 +20,7 @@
   max-width: 520px;
 }
 
-/* Cifra mare 404 */
+
 .page404__code {
   font-family: var(--font-display);
   font-size: clamp(6rem, 18vw, 10rem);
@@ -33,7 +31,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   letter-spacing: -0.04em;
-  /* Animatie subtila de pulsatie */
+  
   animation: pulse404 3s ease-in-out infinite;
 }
 
@@ -58,7 +56,7 @@
   margin: 0;
 }
 
-/* Buton Back to home */
+
 .page404__btn {
   display: inline-flex;
   align-items: center;

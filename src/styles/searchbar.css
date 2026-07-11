@@ -1,6 +1,4 @@
-/* ═══════════════════════════════════════════════
-   SEARCHBAR — baza comună
-   ═══════════════════════════════════════════════ */
+
 
 .searchbar {
   display: flex;
@@ -50,7 +48,7 @@
   transform: scale(0.97);
 }
 
-/* ── Varianta COMPACTĂ (în navbar, la scroll) ── */
+
 .searchbar--compact .searchbar__input {
   padding: 7px 14px;
   font-size: 0.85rem;
@@ -62,7 +60,7 @@
   margin: 3px;
 }
 
-/* ── Varianta HERO (mare, în body-ul paginii Home) ── */
+
 .searchbar--hero {
   background: rgba(255,255,255,0.1);
   border-color: rgba(255,255,255,0.2);

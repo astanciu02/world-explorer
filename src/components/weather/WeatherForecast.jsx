@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 
-/**
- * Afiseaza prognoza meteo grupata pe zile (max 7 zile).
- * daysMap = { "Luni": [...predictii], "Marti": [...], ... }
- */
+
 export function WeatherForecast({ daysMap }) {
   const days = Object.keys(daysMap);
   const [selectedDay, setSelectedDay] = useState(days[0]);
@@ -16,7 +13,7 @@ export function WeatherForecast({ daysMap }) {
     <div className="weather-forecast">
       <h3 className="weather-forecast__title">Prognoză 7 zile</h3>
 
-      {/* Tab-uri cu zilele saptamanii */}
+      {}
       <div className="weather-forecast__tabs">
         {days.map((day) => (
           <button
@@ -29,7 +26,7 @@ export function WeatherForecast({ daysMap }) {
         ))}
       </div>
 
-      {/* Predictiile pentru ziua selectata */}
+      {}
       <div className="weather-forecast__list">
         {predictions.map((pred, index) => (
           <div key={index} className="weather-forecast__item">

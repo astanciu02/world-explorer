@@ -1,9 +1,6 @@
 import React from "react";
 
-/**
- * Afiseaza vremea curenta pentru un oras:
- * temperatura, descriere, vant, real feel, icon.
- */
+
 export function CurrentWeatherCard({ data }) {
   const { name, day, hour, temperature, realFeel, description, icon, windSpeed } = data;
 

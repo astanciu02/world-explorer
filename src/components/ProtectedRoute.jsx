@@ -1,13 +1,7 @@
 import React from "react";
 import { useAuth, SignInButton } from "@clerk/react";
-
-
-
-
-
-
-
-
+import { AnalyticsTracker } from "./AnalyticsTracker";
+import "../styles/protectedGate.css";
 
 export function ProtectedRoute({ children }) {
   const { isSignedIn, isLoaded } = useAuth();
@@ -38,7 +32,12 @@ export function ProtectedRoute({ children }) {
     );
   }
 
-  return children;
+  return (
+    <>
+      <AnalyticsTracker />
+      {children}
+    </>
+  );
 }
 
 export default ProtectedRoute;

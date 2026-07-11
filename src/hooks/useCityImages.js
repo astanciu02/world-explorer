@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { getImagesEndpoint } from "../services/api/endpoint-images";
 
-/**
- * Hook custom pentru fetch imagini Unsplash pentru un oras.
- * @param {string} city - numele orasului
- * @param {number} count - numarul de imagini (default 6)
- * @returns {{ images, loading, error }}
- */
+
 export function useCityImages(city, count = 6) {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(false);

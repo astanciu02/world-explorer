@@ -1,15 +1,11 @@
-/* ═══════════════════════════════════════════════
-   NAVBAR / HEADER
-   ═══════════════════════════════════════════════ */
-
 .navbar {
-  position: fixed;             /* rămâne sus la scroll */
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
   height: var(--navbar-height);
-  /* La top al paginii: transparent — lasă hero-ul să respire */
+  
   background: rgba(10, 15, 30, 0.3);
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
@@ -20,13 +16,13 @@
     border-color var(--transition-base);
 }
 
-/* Starea după scroll — fundal opac + blur glassmorphism */
+
 .navbar--scrolled {
   background: rgba(10, 15, 30, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .navbar__inner {
@@ -40,7 +36,7 @@
   padding: 0 24px;
 }
 
-/* Logo */
+
 .navbar__logo {
   display: flex;
   align-items: center;
@@ -69,27 +65,28 @@
   flex-shrink: 0;
 }
 
-/* Slot central pentru search-ul din navbar */
+
 .navbar__search-slot {
   flex: 1;
   max-width: 400px;
-  /* Ascuns implicit — opacitate 0, translatat ușor în sus */
+  
   opacity: 0;
   transform: translateY(-6px);
-  pointer-events: none; /* nu poate fi clickat când e invizibil */
+  pointer-events: none;
+  
   transition:
     opacity var(--transition-base),
     transform var(--transition-base);
 }
 
-/* Vizibil — apare cu fade + slide-down la scroll */
+
 .navbar__search-slot--visible {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
-/* Link-uri de navigare */
+
 .navbar__links {
   display: flex;
   align-items: center;
@@ -113,7 +110,7 @@
   background: var(--color-surface-2);
 }
 
-/* Clasa activă — adăugată dinamic când ruta se potrivește */
+
 .navbar__link--active {
   color: var(--color-accent);
   background: rgba(59, 130, 246, 0.1);
@@ -124,7 +121,7 @@
   background: rgba(59, 130, 246, 0.15);
 }
 
-/* ── Clerk Sign In button ── */
+
 .navbar__clerk-signin {
   display: inline-flex;
   align-items: center;

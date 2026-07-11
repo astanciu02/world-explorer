@@ -5,16 +5,6 @@ import "../styles/searchbar.css";
 import Button from 'react-bootstrap/Button';
 import { useTrackSearch } from "../hooks/useTrackSearch";
 
-
-
-
-
-
-
-
-
-
-
 export function SearchBar({ compact = false }) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();

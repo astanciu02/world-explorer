@@ -3,10 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useRandomCityImages } from "../../hooks/useRandomCityImages";
 import { MapPin } from "lucide-react";
 
-/**
- * Galerie de imagini random din orase populare pentru Home page.
- * Click pe imagine → navigheaza la /city/NumeOras
- */
+
 export function HomeCityGallery() {
   const { cityImages, loading, error } = useRandomCityImages(8);
   const navigate = useNavigate();

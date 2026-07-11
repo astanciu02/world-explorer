@@ -68,7 +68,7 @@ export function Header() {
 
   return (
     <>
-    {/* Adăugăm clasa --scrolled pe navbar când s-a scrollat → fundal mai opac */}
+    {}
     <nav
       className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}
       role="navigation"
@@ -83,11 +83,10 @@ export function Header() {
           <span>WorldExplorer</span>
         </Link>
 
-        {/* ── SEARCH MIC (apare la scroll sau pe alte pagini) ── */}
-        {/* Folosim clasa --visible pentru animația de fade+slide-in */}
+        {}
+        {}
         <div className={`navbar__center navbar__search-slot ${showNavSearch ? "navbar__search-slot--visible" : ""}`}>
-          {/* Randăm SearchBar-ul doar când trebuie să fie vizibil
-              pentru a evita un input ascuns care interferează cu Tab */}
+          {}
           {showNavSearch && <SearchBar compact />}
         </div>
 
@@ -107,7 +106,7 @@ export function Header() {
             <span>Contact</span>
           </Link>
 
-          {/* ── ADMIN LINK (vizibil doar pentru admini) ── */}
+          {}
           {isAdmin && (
             <Link
               to="/admin-dashboard"
@@ -122,7 +121,7 @@ export function Header() {
             {theme === 'DARK' ? '☀️ Light' : '🌙 Dark'}
           </Button>
 
-          {/* ── CLERK AUTH ── */}
+          {}
           {!isSignedIn ? (
             <SignInButton mode="modal">
               <button className="navbar__clerk-signin">Sign In</button>

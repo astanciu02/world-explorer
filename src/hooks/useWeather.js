@@ -3,13 +3,6 @@ import { getCurrentWeatherEndpoint, getForecastEndpoint } from "../services/api/
 import { getDayOfTheWeek, getHour } from "../services/weather-services/utils/date";
 import { getWeatherIcon, windToKmPerHour } from "../services/weather-services/utils/weather";
 
-/**
- * Custom hook care fetches vremea curenta si prognoza pe 7 zile
- * pentru orasul primit ca argument.
- *
- * @param {string} city - numele orasului (ex: "Bucharest")
- * @returns {{ currentWeather, daysMap, loading, error }}
- */
 export function useWeather(city) {
   const [currentWeather, setCurrentWeather] = useState(null);
   const [daysMap, setDaysMap] = useState({});

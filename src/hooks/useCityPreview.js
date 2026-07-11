@@ -3,13 +3,7 @@ import { getImagesEndpoint } from "../services/api/endpoint-images";
 import { getCurrentWeatherEndpoint } from "../services/api/endpoint-weather";
 import { getWeatherIcon } from "../services/weather-services/utils/weather";
 
-/**
- * Hook pentru preview-ul unui oras in pagina Favorites.
- * Aduce: o singura imagine Unsplash + temperatura + tara + icon vreme.
- *
- * @param {string} city - numele orasului
- * @returns {{ image, weather, loading }}
- */
+
 export function useCityPreview(city) {
   const [image, setImage] = useState(null);
   const [weather, setWeather] = useState(null);

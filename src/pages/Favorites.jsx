@@ -6,7 +6,7 @@ import { useCityPreview } from "../hooks/useCityPreview";
 import { MapPin, Trash2, Thermometer, Globe } from "lucide-react";
 import "../styles/favorites.css";
 
-/* ── Sub-component: un singur card cu preview ── */
+
 function FavoriteCard({ cityName, onRemove, onClick }) {
   const { image, weather, loading } = useCityPreview(cityName);
 
@@ -19,7 +19,7 @@ function FavoriteCard({ cityName, onRemove, onClick }) {
       onKeyDown={(e) => e.key === "Enter" && onClick()}
       aria-label={`Explorează ${cityName}`}
     >
-      {/* Imagine de fundal */}
+      {}
       <div className="fav-card__img-wrap">
         {loading && <div className="fav-card__skeleton" />}
         {!loading && image && (
@@ -33,13 +33,13 @@ function FavoriteCard({ cityName, onRemove, onClick }) {
         {!loading && !image && (
           <div className="fav-card__no-img">🌍</div>
         )}
-        {/* Overlay gradient */}
+        {}
         <div className="fav-card__overlay" />
       </div>
 
-      {/* Informatii suprapuse pe imagine */}
+      {}
       <div className="fav-card__body">
-        {/* Randul de sus: nume oras + buton stergere */}
+        {}
         <div className="fav-card__top">
           <div className="fav-card__name-wrap">
             <MapPin size={14} className="fav-card__pin" />
@@ -57,7 +57,7 @@ function FavoriteCard({ cityName, onRemove, onClick }) {
           </button>
         </div>
 
-        {/* Randul de jos: tara + temperatura */}
+        {}
         {weather && (
           <div className="fav-card__meta">
             {weather.country && (
@@ -77,7 +77,7 @@ function FavoriteCard({ cityName, onRemove, onClick }) {
   );
 }
 
-/* ── Pagina Favorites ── */
+
 export function Favorites() {
   const { favoritesState, favoritesDispatch } = useContext(FavoritesContext);
   const navigate = useNavigate();

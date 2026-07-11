@@ -1,10 +1,6 @@
-/* ═══════════════════════════════════════════════
-   HOME PAGE — DESIGN UNIFICAT
-   Hero + Galerie sunt un singur flux vizual continuu,
-   fara separator sau padding excesiv intre ele.
-   ═══════════════════════════════════════════════ */
 
-/* ── Animatii de intrare ── */
+
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -26,20 +22,20 @@
   100% { background-position: -200% 0; }
 }
 
-/* Clasa utilitara pentru animate-fade-up */
+
 .animate-fade-up {
   opacity: 0;
   animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* ── Wrapper principal ── */
+
 .home-page {
   padding-top: 0;
 }
 
-/* ── Container unificat hero + galerie ── */
+
 .home-page__unified {
-  /* Fundalul subtil cu gradient + puncte decorative */
+  
   background:
     radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 65%),
     linear-gradient(180deg, var(--color-hero-from) 0%, var(--color-hero-to) 60%, var(--color-bg) 100%);
@@ -48,7 +44,7 @@
   padding-top: 0;
 }
 
-/* Puncte decorative de fundal */
+
 .home-page__unified::before {
   content: '';
   position: absolute;
@@ -60,7 +56,7 @@
   z-index: 0;
 }
 
-/* ── Hero content ── */
+
 .hero__content {
   position: relative;
   z-index: 1;
@@ -70,7 +66,7 @@
   gap: 24px;
   max-width: 720px;
   margin: 0 auto;
-  padding: 130px 24px 56px;  /* sus: sub navbar; jos: spatiu pana la galerie */
+  padding: 130px 24px 56px;  
   text-align: center;
 }
 
@@ -104,7 +100,7 @@
   margin-top: 4px;
 }
 
-/* ── Chips de sugestii rapide ── */
+
 .hero__suggestions {
   display: flex;
   align-items: center;
@@ -141,15 +137,12 @@
   transform: translateY(-2px);
 }
 
-/* ═══════════════════════════════════════════════
-   GALERIE ORASE POPULARE
-   (vizual continua din hero, fara separator)
-   ═══════════════════════════════════════════════ */
+
 
 .home-gallery {
   position: relative;
   z-index: 1;
-  padding: 0 24px 100px;   /* fara padding-top — vine direct sub hero */
+  padding: 0 24px 100px;   
   max-width: 1280px;
   margin: 0 auto;
 }
@@ -175,14 +168,14 @@
   line-height: 1.6;
 }
 
-/* Grid masonry-like */
+
 .home-gallery__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
-/* Card individual */
+
 .home-gallery__card {
   position: relative;
   border-radius: var(--radius-lg);
@@ -206,7 +199,7 @@
   border-color: var(--color-accent);
 }
 
-/* Card mare: primul si al 5-lea */
+
 .home-gallery__card:nth-child(1),
 .home-gallery__card:nth-child(5) {
   grid-column: span 2;
@@ -225,7 +218,7 @@
   transform: scale(1.1);
 }
 
-/* Overlay cu gradient si numele orasului */
+
 .home-gallery__overlay {
   position: absolute;
   inset: 0;
@@ -271,7 +264,7 @@
   letter-spacing: 0.01em;
 }
 
-/* ── Skeleton loading ── */
+
 .home-gallery__grid--skeleton {
   pointer-events: none;
 }
@@ -294,7 +287,7 @@
   animation: skeletonShimmer 1.6s ease-in-out infinite;
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 1024px) {
   .home-gallery__grid {
     grid-template-columns: repeat(3, 1fr);

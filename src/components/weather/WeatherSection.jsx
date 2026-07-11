@@ -2,13 +2,9 @@ import React from "react";
 import { useWeather } from "../../hooks/useWeather";
 import { CurrentWeatherCard } from "./CurrentWeatherCard";
 import { WeatherForecast } from "./WeatherForecast";
+import "../../styles/weather.css";
 
-/**
- * Container principal care:
- *  - foloseste hook-ul useWeather pentru a fetch datele
- *  - gestioneaza starea de loading si eroare
- *  - randeaza CurrentWeatherCard + WeatherForecast
- */
+
 export function WeatherSection({
   city,
   currentWeather: propCurrentWeather,

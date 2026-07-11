@@ -16,12 +16,7 @@ const POPULAR_CITIES = [
   "Vienna",
 ];
 
-/**
- * Hook custom care fetches imagini random din orase populare pentru Home page.
- * @param {number} count - numarul de orase de afisat (default 8)
- * @returns {{ cityImages, loading, error }}
- *   cityImages = [{ city, image: { url, alt, photographer, photographerUrl } }]
- */
+
 export function useRandomCityImages(count = 8) {
   const [cityImages, setCityImages] = useState([]);
   const [loading, setLoading] = useState(true);

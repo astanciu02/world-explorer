@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import Button from "react-bootstrap/Button";
 import { Heart } from "lucide-react";
@@ -16,6 +16,23 @@ export function CityDetails() {
 
   const { favoritesState, favoritesDispatch } = useContext(FavoritesContext);
   const { currentWeather, daysMap, loading, error } = useWeather(city);
+  const hasTrackedRef = useRef(null);
+
+  useEffect(() => {
+    hasTrackedRef.current = null;
+  }, [city]);
+
+  useEffect(() => {
+    if (!loading && !error && currentWeather && currentWeather.name && hasTrackedRef.current !== currentWeather.name) {
+      hasTrackedRef.current = currentWeather.name;
+
+      
+      const event = new CustomEvent("track-city-view", {
+        detail: { city: currentWeather.name },
+      });
+      window.dispatchEvent(event);
+    }
+  }, [loading, error, currentWeather]);
 
   const isFavorite = favoritesState?.cities?.includes(city);
 
@@ -47,7 +64,7 @@ export function CityDetails() {
   return (
     <main className="city-details-page">
 
-      {/* Header oras */}
+      {}
       <div className="city-details__header">
         <div className="city-details__header-content">
           <h1 className="city-details__title">{city}</h1>
@@ -69,15 +86,15 @@ export function CityDetails() {
         </div>
       </div>
 
-      {/* Galerie imagini din oras (Unsplash) */}
+      {}
       <section className="city-details__images-section">
         <CityImageGallery city={city} count={6} />
       </section>
 
-      {/* Informatii turistice generate de Gemini AI */}
+      {}
       <GeminiTravelInfo city={city} />
 
-      {/* Sectiunea de vreme — vremea curenta + prognoza 7 zile */}
+      {}
       <section className="city-details__weather-section">
         <div className="city-details__weather-header">
           <h2 className="city-details__weather-title">🌤 Vremea în {city}</h2>

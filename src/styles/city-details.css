@@ -1,12 +1,10 @@
-/* ═══════════════════════════════════════════════
-   CITY DETAILS PAGE
-   ═══════════════════════════════════════════════ */
+
 
 .city-details-page {
   min-height: 100vh;
 }
 
-/* ── Header ── */
+
 .city-details__header {
   padding: 48px 24px 32px;
   max-width: 1280px;
@@ -42,7 +40,7 @@
   transition: all var(--transition-base) !important;
 }
 
-/* ── Galerie imagini ── */
+
 .city-details__images-section {
   max-width: 1280px;
   margin: 0 auto;
@@ -56,7 +54,7 @@
   gap: 12px;
 }
 
-/* Prima imagine — featured (2 coloane x 2 randuri) */
+
 .city-gallery__item--featured {
   grid-column: span 2;
   grid-row: span 2;
@@ -81,7 +79,7 @@
   transform: scale(1.05);
 }
 
-/* Credit fotograf */
+
 .city-gallery__credit {
   position: absolute;
   bottom: 6px;
@@ -112,7 +110,7 @@
   text-decoration: underline;
 }
 
-/* Skeleton loading galerie */
+
 .city-gallery__skeleton-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -149,9 +147,7 @@
   100% { background-position: -200% 0; }
 }
 
-/* ═══════════════════════════════════════════════
-   GEMINI AI SECTION
-   ═══════════════════════════════════════════════ */
+
 
 .gemini-section {
   max-width: 1280px;
@@ -178,7 +174,7 @@
   border-radius: var(--radius-md);
 }
 
-/* Loading */
+
 .gemini-loading {
   display: flex;
   flex-direction: column;
@@ -200,7 +196,7 @@
   font-size: 1rem;
 }
 
-/* Header sectiune */
+
 .gemini-section__header {
   margin-bottom: 36px;
 }
@@ -232,7 +228,7 @@
   font-size: 0.95rem;
 }
 
-/* ── Cards grid ── */
+
 .gemini-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -252,20 +248,20 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Accenturi culori per card */
+
 .gemini-card--attractions { border-left: 3px solid var(--color-accent); }
 .gemini-card--budget      { border-left: 3px solid var(--color-success); }
 .gemini-card--food        { border-left: 3px solid var(--color-warning); }
 .gemini-card--tips        { border-left: 3px solid var(--color-accent-2); }
 .gemini-card--season      { border-left: 3px solid #f97316; }
 
-/* Card span: sfaturi si sezon pe 2 coloane */
+
 .gemini-card--tips,
 .gemini-card--season {
   grid-column: span 1;
 }
 
-/* Header card */
+
 .gemini-card__header {
   display: flex;
   align-items: center;
@@ -291,7 +287,7 @@
   margin: 0;
 }
 
-/* Lista atractii / mancare */
+
 .gemini-card__list {
   list-style: none;
   display: flex;
@@ -319,14 +315,14 @@
   font-size: 1rem;
 }
 
-/* Text simplu (sfaturi, sezon) */
+
 .gemini-card__text {
   font-size: 0.9rem;
   color: var(--color-text-muted);
   line-height: 1.7;
 }
 
-/* Buget items */
+
 .gemini-budget {
   display: flex;
   flex-direction: column;
@@ -354,9 +350,7 @@
   color: var(--color-success);
 }
 
-/* ═══════════════════════════════════════════════
-   WEATHER SECTION (in CityDetails)
-   ═══════════════════════════════════════════════ */
+
 
 .city-details__weather-section {
   background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
@@ -378,7 +372,7 @@
   margin: 0;
 }
 
-/* ── Responsive CityDetails ── */
+
 @media (max-width: 768px) {
   .city-gallery__grid {
     grid-template-columns: repeat(2, 1fr);
