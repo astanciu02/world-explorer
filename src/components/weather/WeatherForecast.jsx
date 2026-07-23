@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-
+import React, { useState, useContext } from "react";
+import { LanguageContext } from "../../store/Language/context.js"; // Import LanguageContext
 
 export function WeatherForecast({ daysMap }) {
+  const { t } = useContext(LanguageContext); // Consume LanguageContext
   const days = Object.keys(daysMap);
   const [selectedDay, setSelectedDay] = useState(days[0]);
 
@@ -11,9 +12,8 @@ export function WeatherForecast({ daysMap }) {
 
   return (
     <div className="weather-forecast">
-      <h3 className="weather-forecast__title">Prognoză 7 zile</h3>
+      <h3 className="weather-forecast__title">{t("weatherForecastTitle")}</h3>
 
-      {}
       <div className="weather-forecast__tabs">
         {days.map((day) => (
           <button
@@ -21,12 +21,11 @@ export function WeatherForecast({ daysMap }) {
             className={`weather-forecast__tab ${selectedDay === day ? "weather-forecast__tab--active" : ""}`}
             onClick={() => setSelectedDay(day)}
           >
-            {day}
+            {t(day)}
           </button>
         ))}
       </div>
 
-      {}
       <div className="weather-forecast__list">
         {predictions.map((pred, index) => (
           <div key={index} className="weather-forecast__item">
@@ -39,7 +38,7 @@ export function WeatherForecast({ daysMap }) {
             <span className="weather-forecast__temp">{pred.temperature}°C</span>
             <span className="weather-forecast__desc">{pred.description}</span>
             <span className="weather-forecast__feel">
-              Real feel: <strong>{pred.realFeel}°C</strong>
+              {t("realFeelLabel", { temp: pred.realFeel })}
             </span>
           </div>
         ))}
@@ -47,3 +46,5 @@ export function WeatherForecast({ daysMap }) {
     </div>
   );
 }
+
+export default WeatherForecast;

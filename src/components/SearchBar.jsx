@@ -3,17 +3,13 @@ import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import "../styles/searchbar.css";
 import Button from 'react-bootstrap/Button';
-import { useTrackSearch } from "../hooks/useTrackSearch";
-
 export function SearchBar({ compact = false }) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
-  const trackSearch = useTrackSearch();
 
   const handleSearch = async () => {
     const trimmed = query.trim();
     if (!trimmed) return;
-    trackSearch(trimmed);
     navigate(`/city/${encodeURIComponent(trimmed)}`);
     setQuery("");
   };

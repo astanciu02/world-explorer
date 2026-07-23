@@ -1,19 +1,21 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRandomCityImages } from "../../hooks/useRandomCityImages";
 import { MapPin } from "lucide-react";
+import { LanguageContext } from "../../store/Language/context.js";
 
 
 export function HomeCityGallery() {
   const { cityImages, loading, error } = useRandomCityImages(8);
   const navigate = useNavigate();
+  const { t } = useContext(LanguageContext);
 
   if (loading) {
     return (
       <section className="home-gallery">
         <div className="home-gallery__header">
-          <h2 className="home-gallery__title">Destinații Populare</h2>
-          <p className="home-gallery__subtitle">Explorează orașe din întreaga lume — click pentru detalii complete</p>
+          <h2 className="home-gallery__title">{t("popularDestinations")}</h2>
+          <p className="home-gallery__subtitle">{t("popularSubtitle")}</p>
         </div>
         <div className="home-gallery__grid home-gallery__grid--skeleton">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -31,9 +33,9 @@ export function HomeCityGallery() {
   return (
     <section className="home-gallery">
       <div className="home-gallery__header">
-        <h2 className="home-gallery__title">Destinații Populare</h2>
+        <h2 className="home-gallery__title">{t("popularDestinations")}</h2>
         <p className="home-gallery__subtitle">
-          Explorează orașe din întreaga lume — click pentru detalii complete
+          {t("popularSubtitle")}
         </p>
       </div>
 
@@ -43,7 +45,7 @@ export function HomeCityGallery() {
             key={city}
             className="home-gallery__card"
             onClick={() => navigate(`/city/${encodeURIComponent(city)}`)}
-            aria-label={`Explorează ${city}`}
+            aria-label={t("exploreCity", { city })}
           >
             <img
               src={image.small}

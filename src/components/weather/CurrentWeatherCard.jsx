@@ -1,7 +1,8 @@
-import React from "react";
-
+import React, { useContext } from "react";
+import { LanguageContext } from "../../store/Language/context.js"; // Import LanguageContext
 
 export function CurrentWeatherCard({ data }) {
+  const { t } = useContext(LanguageContext); // Consume LanguageContext
   const { name, day, hour, temperature, realFeel, description, icon, windSpeed } = data;
 
   return (
@@ -9,7 +10,7 @@ export function CurrentWeatherCard({ data }) {
       <div className="current-weather-card__header">
         <h2 className="current-weather-card__city">{name}</h2>
         <p className="current-weather-card__datetime">
-          <strong>{day}</strong>, {hour}
+          <strong>{t(day)}</strong>, {hour}
         </p>
       </div>
 
@@ -25,12 +26,14 @@ export function CurrentWeatherCard({ data }) {
       <div className="current-weather-card__details">
         <p className="current-weather-card__description">{description}</p>
         <p>
-          Real feel: <strong>{realFeel}°C</strong>
+          {t("realFeelLabel", { temp: realFeel })}
         </p>
         <p>
-          Vânt: <strong>{windSpeed} km/h</strong>
+          {t("windLabel", { speed: windSpeed })}
         </p>
       </div>
     </div>
   );
 }
+
+export default CurrentWeatherCard;

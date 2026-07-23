@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext, useRef } from "react";
 import { useUser } from "@clerk/react";
 import { supabase } from "../supabaseClient";
+import { SubscriptionContext } from "../store/Subscription/context";
+import { LanguageContext } from "../store/Language/context.js";
 import {
   Activity,
   TrendingUp,
@@ -32,13 +34,14 @@ const formatDuration = (secs) => {
 
 
 function DonutChart({ data, colors }) {
+  const { t } = useContext(LanguageContext);
   const total = data.reduce((sum, item) => sum + item.value, 0);
   let accumulatedPercent = 0;
 
   if (total === 0) {
     return (
       <div className="donut-chart-empty">
-        <p>Fără date</p>
+        <p>{t("adminNoData")}</p>
       </div>
     );
   }
@@ -74,7 +77,7 @@ function DonutChart({ data, colors }) {
             {total}
           </text>
           <text x="100" y="122" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="500">
-            Total Înregistrări
+            {t("adminTotalRecords")}
           </text>
         </svg>
       </div>
@@ -96,7 +99,8 @@ function DonutChart({ data, colors }) {
 
 
 function TagCloud({ data }) {
-  if (!data || data.length === 0) return <div className="no-data-msg">Nu există căutări pentru a genera norul de etichete.</div>;
+  const { t } = useContext(LanguageContext);
+  if (!data || data.length === 0) return <div className="no-data-msg">{t("adminNoSearchesYet")}</div>;
 
   const counts = {};
   data.forEach(({ city_name }) => {
@@ -136,6 +140,7 @@ function TagCloud({ data }) {
 
 
 function LineChart({ data, color }) {
+  const { t } = useContext(LanguageContext);
   const containerRef = React.useRef(null);
   const [dimensions, setDimensions] = useState({ width: 500, height: 280 });
 
@@ -154,7 +159,7 @@ function LineChart({ data, color }) {
     return () => resizeObserver.disconnect();
   }, []);
 
-  if (!data || data.length === 0) return <div className="line-chart-empty">Fără date trend</div>;
+  if (!data || data.length === 0) return <div className="line-chart-empty">{t("adminNoTrendData")}</div>;
 
   const { width: chartWidth, height: chartHeight } = dimensions;
   const maxVal = Math.max(...data.map(d => d.value), 4);
@@ -215,6 +220,9 @@ function LineChart({ data, color }) {
 
 export function AdminDashboard() {
   const { user } = useUser();
+  const { activePlanId, activePlan, upgradePlan } = useContext(SubscriptionContext);
+  const { t } = useContext(LanguageContext);
+  const hasFetchedInsightsRef = useRef(false);
 
   
   const [totalSearches, setTotalSearches] = useState(null);
@@ -432,9 +440,15 @@ export function AdminDashboard() {
 
   
   useEffect(() => {
+    hasFetchedInsightsRef.current = false;
+  }, [demoMode]);
+
+  useEffect(() => {
     if (loading) return;
+    if (hasFetchedInsightsRef.current) return;
 
     async function fetchAiInsights() {
+      hasFetchedInsightsRef.current = true;
       setLoadingInsights(true);
 
       const mostEngaging = cityViewsList[0];
@@ -568,47 +582,46 @@ Instructions:
     if (diffMins < 60) return `Acum ${diffMins} min`;
     const diffHours = Math.floor(diffMins / 60);
     if (diffHours < 24) return `Acum ${diffHours} ore`;
-    return date.toLocaleDateString("ro-RO", { day: "numeric", month: "short" });
   };
 
   if (loading && !isDemoForced) {
     return (
       <div className="admin-dashboard__loading">
         <div className="admin-dashboard__spinner" />
-        <p>Se conectează la serviciul de monitorizare...</p>
+        <p>{t("loading")}</p>
       </div>
     );
   }
 
   return (
-    <main className="admin-dashboard">
-      {}
+    <main className="admin-dashboard page-transition">
+      {/* Demo notice banner */}
       {demoMode && (
         <div className="demo-banner">
           <div className="demo-banner__content">
             <Info size={16} />
             <span>
               {isDemoForced
-                ? "💡 Se afișează date demo, deoarece nu s-au putut citi înregistrări active din baza de date."
-                : "💡 Vizualizați interfața dashboard-ului în Modul Demo."}
+                ? t("adminDemoForced")
+                : t("adminDemoActive")}
             </span>
           </div>
           {!isDemoForced && (
             <button className="demo-banner__btn" onClick={() => setDemoMode(false)}>
-              Comută Live
+              {t("adminSwitchLive")}
             </button>
           )}
         </div>
       )}
 
-      {}
+      {/* Main Admin Dashboard header block */}
       <div className="admin-dashboard__header">
         <div className="admin-header-main">
           <div>
-            <span className="admin-dashboard__badge">Administrator</span>
+            <span className="admin-dashboard__badge">{t("adminLabel")}</span>
             <h1 className="admin-dashboard__title">World Explorer Analytics</h1>
             <p className="admin-dashboard__subtitle">
-              Bun venit, {user?.firstName || "Admin"} — Sistem avansat de telemetrie și decizii de business
+              {t("adminWelcome", { name: user?.firstName || "Admin" })}
             </p>
           </div>
           <div className="admin-controls">
@@ -619,7 +632,7 @@ Instructions:
                   checked={demoMode}
                   onChange={(e) => setDemoMode(e.target.checked)}
                 />
-                <span className="demo-switch-label">Mod Demo</span>
+                <span className="demo-switch-label">{t("adminDemoMode")}</span>
               </label>
             )}
             <span className="db-status-indicator active">
@@ -629,66 +642,72 @@ Instructions:
         </div>
       </div>
 
-      {}
+      {/* Main KPI Stats grid */}
       <div className="admin-dashboard__stats-grid">
         <div className="admin-stat-card">
           <div className="admin-stat-card__icon text-purple">🔍</div>
           <div className="admin-stat-card__value">{activeSearches}</div>
-          <div className="admin-stat-card__label">Total Căutări</div>
+          <div className="admin-stat-card__label">{t("adminTotalSearches")}</div>
         </div>
         <div className="admin-stat-card">
           <div className="admin-stat-card__icon text-blue">👥</div>
           <div className="admin-stat-card__value">{uniqueUsersCount}</div>
-          <div className="admin-stat-card__label">Utilizatori Unici</div>
+          <div className="admin-stat-card__label">{t("adminUniqueUsers")}</div>
         </div>
         <div className="admin-stat-card">
           <div className="admin-stat-card__icon text-emerald">🚀</div>
           <div className="admin-stat-card__value">{totalSessionsCount}</div>
-          <div className="admin-stat-card__label">Sesiuni Totale</div>
+          <div className="admin-stat-card__label">{t("adminTotalSessions")}</div>
         </div>
         <div className="admin-stat-card">
           <div className="admin-stat-card__icon text-amber">⏱️</div>
           <div className="admin-stat-card__value">{formatDuration(avgSessionTime)}</div>
-          <div className="admin-stat-card__label">Durată Medie Sesiune</div>
+          <div className="admin-stat-card__label">{t("adminAvgSessionTime")}</div>
         </div>
         <div className="admin-stat-card">
           <div className="admin-stat-card__icon text-red">🔥</div>
           <div className="admin-stat-card__value">{activeUsers24h}</div>
-          <div className="admin-stat-card__label">Utilizatori Activi (24h)</div>
+          <div className="admin-stat-card__label">{t("adminActiveUsers24h")}</div>
         </div>
       </div>
 
-      {}
+      {/* Admin tabs */}
       <div className="admin-tabs">
         <button
           className={`admin-tab-btn ${activeTab === "overview" ? "active" : ""}`}
           onClick={() => setActiveTab("overview")}
         >
-          <Activity size={16} /> Prezentare Generală
+          <Activity size={16} /> {t("adminTabOverview")}
         </button>
         <button
           className={`admin-tab-btn ${activeTab === "devices" ? "active" : ""}`}
           onClick={() => setActiveTab("devices")}
         >
-          <Monitor size={16} /> Dispozitive & Browser
+          <Monitor size={16} /> {t("adminTabDevices")}
         </button>
         <button
           className={`admin-tab-btn ${activeTab === "cities" ? "active" : ""}`}
           onClick={() => setActiveTab("cities")}
         >
-          <Compass size={16} /> Timp per Oraș
+          <Compass size={16} /> {t("adminTabCities")}
         </button>
         <button
           className={`admin-tab-btn ${activeTab === "users" ? "active" : ""}`}
           onClick={() => setActiveTab("users")}
         >
-          <Users size={16} /> Frecvență Utilizatori
+          <Users size={16} /> {t("adminTabUsers")}
         </button>
         <button
           className={`admin-tab-btn ${activeTab === "searches" ? "active" : ""}`}
           onClick={() => setActiveTab("searches")}
         >
-          <TrendingUp size={16} /> Istoric Căutări
+          <TrendingUp size={16} /> {t("adminTabSearches")}
+        </button>
+        <button
+          className={`admin-tab-btn ${activeTab === "subscription" ? "active" : ""}`}
+          onClick={() => setActiveTab("subscription")}
+        >
+          <span style={{ marginRight: 6 }}>💳</span> {t("adminTabSubscription")}
         </button>
       </div>
 
@@ -701,7 +720,7 @@ Instructions:
               <div className="dashboard-card card-graph-trend">
                 <div className="card-header-with-icon">
                   <TrendingUp size={20} className="text-blue" />
-                  <h3 className="card-title">Frecvența Utilizării (Sesiuni Acturate în Timp)</h3>
+                  <h3 className="card-title">{t("adminUsageFrequency")}</h3>
                 </div>
                 <div className="card-body">
                   <LineChart data={trendDataList} color="#6366f1" />
@@ -709,19 +728,19 @@ Instructions:
               </div>
             </div>
 
-            {}
+            {/* Top Cities */}
             <div className="dashboard-col col-6">
               <div className="dashboard-card">
-                <h3 className="card-title">🏆 Top 5 Cele Mai Vizitate Orașe</h3>
+                <h3 className="card-title">{t("adminTopCities")}</h3>
                 {activeTopCities.length === 0 ? (
-                  <p className="no-data-msg">Nu există vizualizări înregistrate încă.</p>
+                  <p className="no-data-msg">{t("adminNoViewsYet")}</p>
                 ) : (
                   <table className="admin-table">
                     <thead>
                       <tr>
                         <th>#</th>
-                        <th>Oraș</th>
-                        <th>Vizualizări</th>
+                        <th>{t("adminCity")}</th>
+                        <th>{t("adminViews")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -745,7 +764,7 @@ Instructions:
               <div className="dashboard-card">
                 <div className="card-header-with-icon">
                   <Activity size={20} className="text-cyan" />
-                  <h3 className="card-title">☁️ Nor de Etichete (Căutări Frecvente)</h3>
+                  <h3 className="card-title">☁️ Căutări Frecvente</h3>
                 </div>
                 <div className="card-body">
                   <TagCloud data={allSearchesList} />
@@ -1110,6 +1129,56 @@ Instructions:
                 </table>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {activeTab === "subscription" && (
+        <div className="tab-fade-in" style={{ paddingBottom: 40 }}>
+          <div className="dashboard-card" style={{ maxWidth: "600px", margin: "0 auto", padding: "32px", background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: "var(--radius-lg)", boxShadow: "var(--shadow-md)" }}>
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px", fontSize: "1.4rem", fontFamily: "var(--font-display)", color: "var(--color-text)" }}>
+              <span style={{ fontSize: "1.6rem" }}>💳</span> Gestiune Abonament (Mod Admin)
+            </h3>
+            <p className="text-muted" style={{ marginBottom: "24px", fontSize: "0.95rem", lineHeight: "1.5" }}>
+              Ca administrator al platformei, poți schimba instant nivelul de abonament curent al sesiunii tale pentru a testa și valida limitele API, calitatea imaginilor Unsplash și asistentul Gemini.
+            </p>
+            
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: "14px", borderBottom: "1px solid var(--color-border)" }}>
+                <span className="text-muted">Abonament curent:</span>
+                <strong style={{ color: "var(--color-accent)", fontSize: "1.2rem", fontWeight: 700 }}>{activePlan.name} {activePlanId === "FREE" ? "🆓" : activePlanId === "BRONZE" ? "🥉" : activePlanId === "SILVER" ? "🥈" : activePlanId === "GOLD" ? "🥇" : "👑"}</strong>
+              </div>
+              
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <label style={{ fontSize: "0.8rem", fontWeight: "600", color: "var(--color-text-muted)" }}>ALEGE NIVELUL DE ABONAMENT</label>
+                <select 
+                  value={activePlanId}
+                  onChange={(e) => upgradePlan(e.target.value)}
+                  style={{
+                    width: "100%",
+                    background: "var(--color-surface-2)",
+                    border: "1px solid var(--color-border)",
+                    borderRadius: "var(--radius-md)",
+                    padding: "14px",
+                    color: "var(--color-text)",
+                    fontSize: "1rem",
+                    outline: "none",
+                    cursor: "pointer",
+                    transition: "border-color var(--transition-fast)"
+                  }}
+                >
+                  <option value="FREE">Free (Gratuit) 🆓</option>
+                  <option value="BRONZE">Bronze 🥉</option>
+                  <option value="SILVER">Silver 🥈</option>
+                  <option value="GOLD">Gold 🥇</option>
+                  <option value="PLATINUM">Platinum 👑</option>
+                </select>
+              </div>
+
+              <div style={{ marginTop: "16px", padding: "16px", background: "rgba(59, 130, 246, 0.05)", border: "1px solid rgba(59, 130, 246, 0.15)", borderRadius: "var(--radius-md)", fontSize: "0.85rem", color: "var(--color-text-muted)", lineHeight: "1.4" }}>
+                💡 <strong>Notă de Dezvoltare:</strong> Nivelul selectat se va propaga automat în toate componentele site-ului și va fi reținut local (`localStorage`) la reîncărcarea paginilor.
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -4,7 +4,7 @@ import "../styles/page404.css";
 
 export function Page404() {
   return (
-    <main className="page404">
+    <main className="page404 page-transition">
       <div className="page404__content">
 
         <div className="page404__code">404</div>

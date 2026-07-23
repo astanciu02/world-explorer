@@ -1,17 +1,20 @@
-import React from "react";
+import React, { useContext } from "react";
 import Card from "react-bootstrap/Card";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { LanguageContext } from "../store/Language/context.js";
 import "../styles/contact.css";
 
 export function Contact() {
+  const { t } = useContext(LanguageContext);
+
   return (
-    <main className="contact-page">
+    <main className="contact-page page-transition">
 
       <div className="contact-content">
-        <h1 className="contact-title">Contact Us</h1>
+        <h1 className="contact-title">{t("contactTitle")}</h1>
         <div className="contact-banner">
-          <h3 className="contact-subtitle">How can we help?</h3>
-          <p>We're here for you 24 hours 7 days a week!</p>
+          <h3 className="contact-subtitle">{t("contactSubtitle")}</h3>
+          <p>{t("contactHelp")}</p>
         </div>
       </div>
 
@@ -22,9 +25,9 @@ export function Contact() {
           <div className="contact-card-icon">
             <Phone size={20} strokeWidth={2} />
           </div>
-          <Card.Title>Call us</Card.Title>
+          <Card.Title>{t("contactCallTitle")}</Card.Title>
           <Card.Text>
-            <p>Call us on <a href="tel:+40773765963">+40 773 765 963</a></p>
+            <p>{t("contactCallText")} <a href="tel:+40773765963">+40 773 765 963</a></p>
           </Card.Text>
           </Card.Body>
         </Card>
@@ -34,9 +37,9 @@ export function Contact() {
           <div className="contact-card-icon">
             <Mail size={20} strokeWidth={2} />
           </div>
-          <Card.Title>Email us</Card.Title>
+          <Card.Title>{t("contactEmailTitle")}</Card.Title>
           <Card.Text>
-            <p>Send us your question and we'll reach out as soon as possible</p>
+            <p>{t("contactEmailText")}</p>
           </Card.Text>
             </Card.Body>
         </Card>
@@ -46,9 +49,9 @@ export function Contact() {
           <div className="contact-card-icon">
             <MapPin size={20} strokeWidth={2} />
           </div>
-          <Card.Title>On your trip or on your way?</Card.Title>
+          <Card.Title>{t("contactTripTitle")}</Card.Title>
           <Card.Text>
-            <p>Call the local number in your Essential Trip Information</p>
+            <p>{t("contactTripText")}</p>
           </Card.Text>
             </Card.Body>
         </Card>
@@ -59,4 +62,3 @@ export function Contact() {
 }
 
 export default Contact;
-

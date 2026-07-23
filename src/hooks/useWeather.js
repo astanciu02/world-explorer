@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { getCurrentWeatherEndpoint, getForecastEndpoint } from "../services/api/endpoint-weather";
 import { getDayOfTheWeek, getHour } from "../services/weather-services/utils/date";
 import { getWeatherIcon, windToKmPerHour } from "../services/weather-services/utils/weather";
+import { LanguageContext } from "../store/Language/context.js";
 
 export function useWeather(city) {
+  const { language } = useContext(LanguageContext);
   const [currentWeather, setCurrentWeather] = useState(null);
   const [daysMap, setDaysMap] = useState({});
   const [loading, setLoading] = useState(false);
@@ -17,8 +19,8 @@ export function useWeather(city) {
     setCurrentWeather(null);
     setDaysMap({});
 
-    const currentUrl = getCurrentWeatherEndpoint(city);
-    const forecastUrl = getForecastEndpoint(city);
+    const currentUrl = getCurrentWeatherEndpoint(city, language);
+    const forecastUrl = getForecastEndpoint(city, language);
 
     Promise.all([
       fetch(currentUrl).then((res) => {
@@ -26,7 +28,7 @@ export function useWeather(city) {
           if (res.status === 404) {
             throw new Error("CityNotFound");
           }
-          throw new Error(`Orasul "${city}" nu a fost gasit.`);
+          throw new Error(language === "ro" ? `Orasul "${city}" nu a fost gasit.` : `City "${city}" was not found.`);
         }
         return res.json();
       }),
@@ -35,7 +37,7 @@ export function useWeather(city) {
           if (res.status === 404) {
             throw new Error("CityNotFound");
           }
-          throw new Error(`Prognoza pentru "${city}" nu a fost gasita.`);
+          throw new Error(language === "ro" ? `Prognoza pentru "${city}" nu a fost gasita.` : `Forecast for "${city}" was not found.`);
         }
         return res.json();
       }),
@@ -87,7 +89,7 @@ export function useWeather(city) {
       .finally(() => {
         setLoading(false);
       });
-  }, [city]);
+  }, [city, language]);
 
   return { currentWeather, daysMap, loading, error };
 }

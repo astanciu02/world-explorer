@@ -18,8 +18,12 @@ export function ProtectedRoute({ children }) {
   if (!isSignedIn) {
     return (
       <div className="protected-gate">
+        <div className="protected-gate__grid-bg" />
         <div className="protected-gate__card">
-          <div className="protected-gate__icon">🌍</div>
+          <div className="protected-gate__icon-container">
+            <div className="protected-gate__icon-glow" />
+            <div className="protected-gate__icon">🌍</div>
+          </div>
           <h2 className="protected-gate__title">Autentificare necesară</h2>
           <p className="protected-gate__desc">
             Trebuie să fii autentificat pentru a accesa World Explorer.

@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useContext } from "react";
 import { SearchBar } from "../components/SearchBar";
 import { HomeCityGallery } from "../components/images/HomeCityGallery";
+import { LanguageContext } from "../store/Language/context.js";
 import "../styles/home.css";
 
 export function Home() {
+  const { t } = useContext(LanguageContext);
+
   return (
-    <main className="home-page">
+    <main className="home-page page-transition">
 
       {}
       <div className="home-page__unified">
@@ -15,14 +18,13 @@ export function Home() {
 
           {}
           <h1 className="hero__title animate-fade-up" style={{ animationDelay: "0ms" }}>
-            Explorează lumea,<br />
-            <span className="hero__title-accent">un oraș odată</span>
+            {t("heroTitle")}<br />
+            <span className="hero__title-accent">{t("heroAccent")}</span>
           </h1>
 
           {}
           <p className="hero__subtitle animate-fade-up" style={{ animationDelay: "120ms" }}>
-            Caută orice oraș și descoperă vreme în timp real,
-            fotografii și informații despre locul tău de vis.
+            {t("heroSubtitle")}
           </p>
 
           {}
@@ -32,7 +34,7 @@ export function Home() {
 
           {}
           <div className="hero__suggestions animate-fade-up" style={{ animationDelay: "360ms" }}>
-            <span className="hero__suggestions-label">Popular:</span>
+            <span className="hero__suggestions-label">{t("popularLabel")}</span>
             {["Paris", "Tokyo", "New York", "Bucharest", "Barcelona"].map((city) => (
               <a
                 key={city}

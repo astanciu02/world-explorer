@@ -91,7 +91,7 @@ export function Favorites() {
   }
 
   return (
-    <main className="fav-page">
+    <main className="fav-page page-transition">
       <div className="fav-page__header">
         <h1 className="fav-page__title">❤️ Favorite</h1>
         <p className="fav-page__subtitle">

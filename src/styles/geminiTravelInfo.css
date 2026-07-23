@@ -766,3 +766,395 @@
     transform: rotate(360deg);
   }
 }
+
+/* Premium Activity Enhancements */
+.duration-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.03);
+  color: #94a3b8;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.category-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: capitalize;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Category Specific Colors using modern HSL and transparent borders */
+.category-badge.cultură {
+  background: rgba(139, 92, 246, 0.12);
+  color: #c084fc;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.category-badge.gastronomie {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.category-badge.relaxare {
+  background: rgba(14, 165, 233, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+.category-badge.natură {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.category-badge.cumpărături {
+  background: rgba(234, 179, 8, 0.12);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.category-badge.aventură {
+  background: rgba(249, 115, 22, 0.12);
+  color: #ffedd5;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.insider-tip-banner {
+  margin-top: 12px;
+  background: rgba(245, 158, 11, 0.04);
+  border: 1px dashed rgba(245, 158, 11, 0.25);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.insider-tip-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insider-tip-content {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #fed7aa;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── PDF Export Button ────────────────────────────────────────────── */
+.pdf-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  background: rgba(99, 102, 241, 0.12);
+  color: #a5b4fc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pdf-export-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.8);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+.pdf-export-btn--locked {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.pdf-export-btn--locked:hover {
+  transform: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Print / PDF Stylesheet ───────────────────────────────────────── */
+@media print {
+
+  /* ── Page setup ── */
+  @page {
+    size: A4;
+    margin: 16mm 20mm 16mm 20mm;
+  }
+
+  /* ── Body reset ── */
+  :root, .theme-dark, .theme-light {
+    --color-bg: #ffffff !important;
+    --color-surface: #ffffff !important;
+    --color-surface-2: #f8fafc !important;
+    --color-border: #dddddd !important;
+    --color-text: #1e293b !important;
+    --color-text-muted: #475569 !important;
+  }
+
+  html, body, .App, .theme-dark, .theme-light, .city-details-page, main {
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #111 !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: 11pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── Hide page chrome (navbar, header bar, footer, chat widget) ── */
+  .Header,
+  .header-nav,
+  nav,
+  header:not(.itinerary-header),
+  footer,
+  .Footer,
+  .floating-chat,
+  .floating-chat__fab,
+  .floating-chat__bubble,
+  .floating-chat__window {
+    display: none !important;
+  }
+
+  /* ── Hide city-details sections we don't want ── */
+  .city-details__header,
+  .city-details__images-section,
+  .city-details__weather-section {
+    display: none !important;
+  }
+
+  /* ── Hide AI preferences / controls ── */
+  .gemini-pref-card,
+  .pref-role-toggle,
+  .gemini-generate-btn,
+  .demo-banner,
+  .warning-banner,
+  .gemini-section__subtitle,
+  .ai-badge,
+  .gemini-loading {
+    display: none !important;
+  }
+
+  /* ── Hide sub-tab row (Guide / Chat toggle) ── */
+  .gemini-section > .pref-role-toggle {
+    display: none !important;
+  }
+
+  /* ── Hide day-tabs row and PDF button ── */
+  .day-tabs,
+  .pdf-export-btn,
+  .pdf-export-btn--locked {
+    display: none !important;
+  }
+
+  /* ── Show only the active day; reveal ALL days for print ── */
+  .itinerary-container {
+    display: block !important;
+  }
+
+  /* ── Report header (pseudo-element before itinerary) ── */
+  .gemini-section {
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .gemini-section__title {
+    font-size: 18pt !important;
+    color: #1a1a1a !important;
+    border-bottom: 2px solid #6366f1;
+    padding-bottom: 6px;
+    margin-bottom: 4px !important;
+    page-break-after: avoid;
+  }
+
+  /* ── Itinerary title ── */
+  .itinerary-title-main {
+    font-size: 13pt !important;
+    color: #111 !important;
+    border-bottom: 1px solid #bbb;
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+    page-break-after: avoid;
+  }
+
+  /* ── Timeline layout ── */
+  .timeline-tree {
+    display: block !important;
+  }
+
+  .timeline-node {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px !important;
+    display: flex !important;
+    gap: 14px;
+  }
+
+  .timeline-dot {
+    background: #6366f1 !important;
+    border: 2px solid #6366f1 !important;
+    flex-shrink: 0;
+  }
+
+  .timeline-card {
+    background: #f7f7ff !important;
+    border: 1px solid #ddd !important;
+    border-radius: 8px !important;
+    padding: 12px 14px !important;
+    box-shadow: none !important;
+    color: #111 !important;
+    flex: 1;
+  }
+
+  .timeline-name {
+    color: #1a1a1a !important;
+    font-size: 12pt !important;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-meta {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .time-badge,
+  .duration-badge,
+  .cost-badge {
+    border: 1px solid #bbb !important;
+    background: #eeeeff !important;
+    color: #333 !important;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 8.5pt;
+    font-family: sans-serif;
+  }
+
+  .timeline-location {
+    color: #555 !important;
+    font-size: 8.5pt;
+    font-family: sans-serif;
+  }
+
+  .timeline-desc {
+    color: #222 !important;
+    font-size: 10.5pt !important;
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+
+  /* ── Subsections (Ce să încerci / Context istoric) ── */
+  .activity-subsection {
+    background: #f3f3ff !important;
+    border-left: 3px solid #6366f1 !important;
+    border-radius: 4px !important;
+    padding: 7px 11px !important;
+    margin-top: 9px !important;
+  }
+
+  .subsection-title {
+    color: #4338ca !important;
+    font-weight: 700;
+    font-size: 9pt;
+    margin-bottom: 3px;
+    font-family: sans-serif;
+  }
+
+  .subsection-content {
+    color: #222 !important;
+    font-size: 10pt;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ── Insider tip ── */
+  .insider-tip-banner {
+    background: #fffbeb !important;
+    border: 1px solid #fbbf24 !important;
+    border-left: 3px solid #f59e0b !important;
+    border-radius: 6px !important;
+    padding: 7px 11px !important;
+    margin-top: 9px !important;
+    display: flex !important;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .insider-tip-content {
+    color: #78350f !important;
+    font-size: 9.5pt !important;
+    font-style: italic;
+    margin: 0;
+  }
+
+  /* ── Rating / crowd badges ── */
+  .rating-badge,
+  .crowd-badge,
+  .category-badge {
+    border: 1px solid #ccc !important;
+    background: #f5f5f5 !important;
+    color: #333 !important;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 8.5pt;
+    font-family: sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* ── Nearby sights ── */
+  .nearby-sights-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .nearby-sights-row span {
+    background: #eeeeff !important;
+    border: 1px solid #ccc !important;
+    color: #333 !important;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 8.5pt;
+    font-family: sans-serif;
+  }
+
+  /* ── Page footer (automatic on each page) ── */
+  .itinerary-container::after {
+    content: "Generat de WorldExplorer AI  •  raport turistic";
+    display: block;
+    font-size: 7.5pt;
+    color: #999;
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 6px;
+    font-family: sans-serif;
+  }
+}

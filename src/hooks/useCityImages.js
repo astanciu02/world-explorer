@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { getImagesEndpoint } from "../services/api/endpoint-images";
-
+import { SubscriptionContext } from "../store/Subscription/context";
 
 export function useCityImages(city, count = 6) {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const { getUnsplashResolution } = useContext(SubscriptionContext);
+  const resolution = getUnsplashResolution();
 
   useEffect(() => {
     if (!city) return;
@@ -26,7 +28,7 @@ export function useCityImages(city, count = 6) {
         setImages(
           results.map((img) => ({
             id: img.id,
-            url: img.urls.regular,
+            url: resolution === "full" ? (img.urls.full || img.urls.regular) : img.urls.regular,
             thumb: img.urls.thumb,
             small: img.urls.small,
             alt: img.alt_description || city,
@@ -41,7 +43,7 @@ export function useCityImages(city, count = 6) {
       .finally(() => {
         setLoading(false);
       });
-  }, [city, count]);
+  }, [city, count, resolution]);
 
-  return { images, loading, error };
+  return { images, loading, error, isHD: resolution === "full" };
 }
